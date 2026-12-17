@@ -1,0 +1,33 @@
+# Домен берётся из .env (DOMAIN). Сертификат HTTPS Caddy получает и продлевает сам.
+
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Заявки с формы уходят в обработчик
+	handle /api/* {
+		reverse_proxy app:8000
+	}
+
+	# Всё остальное: страницы из папки site
+	handle {
+		root * /srv
+		file_server
+	}
+
+	handle_errors 404 {
+		root * /srv
+		rewrite * /404.html
+		file_server
+	}
+}

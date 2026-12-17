@@ -1,0 +1,31 @@
+# Два контейнера: Caddy отдаёт страницы и сам получает сертификат HTTPS,
+# app принимает заявки с формы. Запуск на сервере: deploy/deploy.sh
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?заполните DOMAIN в .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../site:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+  app:
+    build: ../app
+    restart: unless-stopped
+    env_file: ../.env
+    # Наружу порт не открываем: к обработчику ходит только Caddy.
+    expose:
+      - "8000"
+
+volumes:
+  caddy_data:    # здесь хранятся сертификаты, не удаляйте
+  caddy_config:
