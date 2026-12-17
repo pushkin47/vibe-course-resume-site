@@ -11,7 +11,8 @@ services:
     environment:
       DOMAIN: ${DOMAIN:?заполните DOMAIN в .env}
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Папкой, а не отдельным файлом: так Caddy видит правки после перезагрузки (совет из описания образа).
+      - ./caddy:/etc/caddy:ro
       - ../site:/srv:ro
       - caddy_data:/data
       - caddy_config:/config

@@ -14,7 +14,7 @@
 
 - `site/` статические страницы: `index.html`, `styles.css`, `main.js`, `404.html`.
 - `app/server.py` обработчик формы: принимает заявку и отправляет её в Telegram и на почту. Только стандартная библиотека Python.
-- `deploy/` файлы для сервера: `compose.yaml`, `Caddyfile`, `deploy.sh`.
+- `deploy/` файлы для сервера: `compose.yaml`, `caddy/Caddyfile`, `deploy.sh`.
 
 ## Нельзя
 
